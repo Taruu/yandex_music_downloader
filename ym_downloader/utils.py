@@ -11,6 +11,7 @@ from yandex_music.album.album import Album
 from yandex_music.playlist.playlist import Playlist
 from urllib.parse import urlparse
 from config.loader import client
+import magic
 
 
 def url_to_playlist(url_text: str) -> Playlist:
@@ -28,8 +29,10 @@ def url_to_playlist(url_text: str) -> Playlist:
         album_id = int(path[-1])
         user = path[1]
         return client.users_playlists(album_id, user)
+    elif "playlists" in path:
+        raise client.albums_with_tracks(path[-1])
     else:
-        ValueError("not correct url")
+        raise ValueError("not correct url")
 
 
 class AlbumDownloader:
@@ -86,6 +89,7 @@ class AlbumDownloader:
     @staticmethod
     def write_metadata(path, track):
         cover_bytes = track.download_cover_bytes(size='200x200')
+
         music_file = music_tag.load_file(path)
 
         music_file.append_tag('artwork', cover_bytes)

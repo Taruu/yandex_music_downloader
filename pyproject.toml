@@ -8,7 +8,7 @@ readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.11"
-yandex-music = "^2.1.1"
+yandex-music = "^2.2.0"
 music-tag = "^0.4.3"
 loguru = "^0.7.1"
 dynaconf = "^3.2.2"
