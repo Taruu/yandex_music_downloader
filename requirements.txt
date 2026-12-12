@@ -12,8 +12,11 @@ loguru==0.7.2
 multidict==6.0.5
 music-tag==0.4.3
 mutagen==1.47.0
+Pillow==12.1.1
 PySocks==1.7.1
 requests==2.31.0
+tomlkit==0.13.3
+typing-extensions==4.15.0
 urllib3==2.2.1
-yandex-music==2.2.0
+yandex-music==3.2.3
 yarl==1.9.4

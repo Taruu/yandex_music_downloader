@@ -1,7 +1,6 @@
-import os
-from pathlib import Path
+if __package__:
+    from .cli import run
+else:
+    from cli import run
 
-import cli
-import sys
-
-sys.exit(cli.run())
+raise SystemExit(run())
